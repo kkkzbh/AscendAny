@@ -132,6 +132,7 @@ done
 for candidate in "${source_inventory[@]}"; do
   source_path_exists "$candidate" || continue
   [[ "$candidate" == *.py ]] || continue
+  [[ "$candidate" == tools/recommendation-trainer/* ]] && continue
   fail "Python source exists in the inference-only application repository: $candidate"
 done
 

@@ -7,7 +7,7 @@
 - `apps/web/` 是已停用的替换版 Web package，不进入 product delivery。`apps/mobile/`、`apps/import-console/`、`apps/site/` 与 Pintia exporter 使用 TypeScript strict mode。
 - Go 必须直接实现 Agent 前端已有的 canonical `/api/v1` JSON/SSE contract。该 contract 是当前 product boundary，不作为 legacy compatibility path 处理。
 - `packages/sdk/` 由 `contracts/openapi/ascendany-v2.yaml` 生成，用于新增 `/api/v2` clients。恢复的 `apps/desktop/` `/api/v1` client 是冻结的原前端边界，允许保留其已有 endpoint string 和 DTO。
-- Production repository 与 deploy release 禁止 Python source、Python runtime、trainer process、trainer credential、training API 和 training database role。模型训练由后续独立模块负责。
+- Deploy release 与在线 runtime 禁止 Python runtime、trainer process、trainer credential、training API 和 training database role。离线模型训练工具存放在 `tools/recommendation-trainer/`，不进入生产 release 或线上执行链路。
 - Production build 只接收已训练的 immutable `ascendany.recommendation.inference-model.v1` artifact；Go 负责 strict verification、immutable release binding 与 online inference。
 
 ## Fresh data boundary
@@ -41,7 +41,7 @@
 - TypeScript app 改动必须通过对应 package 的 tests、strict typecheck 与 production build。`apps/desktop/` 还必须验证 Electron 与 `/app/` 两种 build，并确认 source tree 未偏离冻结的 Agent 前端 baseline。
 - OpenAPI 改动后执行 `pnpm --filter @ascendany/sdk generate` 和 `pnpm --filter @ascendany/sdk check`。
 - Pintia contract 改动必须覆盖 JSON Schema、semantic negative fixtures、domain hash 与真实形状脱敏 fixture。
-- 仓库 policy scan 必须证明 production tree、release manifest、systemd units、scripts 与 runtime closure 没有 Python 或 trainer execution path。
+- 仓库 policy scan 必须证明除离线工具 `tools/recommendation-trainer/` 外，production tree、release manifest、systemd units、scripts 与 runtime closure 没有 Python 或 trainer execution path。
 
 使用 `ssh km6` 连接生产服务器。唯一生产部署入口和 acceptance sequence 位于 `deploy/v2/README.md`；架构与最终验收边界位于 `doc/重写v2架构与验收.md`。
 

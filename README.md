@@ -24,7 +24,7 @@ AscendAny turns complete Pintia programming problem-set snapshots into traceable
 | Pintia data capture | TypeScript Manifest V3 browser extension |
 | Recommendation artifact verification and online inference | Go `ascendany-model`, `ascendanyd` |
 
-Production receives one externally trained, immutable `ascendany.recommendation.inference-model.v1` artifact at release-build time. The release builder verifies its exact SHA-256, closed contract, feature schema, parameter digests, and golden vectors. `ascendanyd` binds that artifact to an immutable database model release and performs inference in Go. Training is a separate future module and is outside this repository, production release, systemd units, credentials, HTTP API, and database roles.
+Production receives one offline-trained, immutable `ascendany.recommendation.inference-model.v1` artifact at release-build time. The release builder verifies its exact SHA-256, closed contract, feature schema, parameter digests, and golden vectors. `ascendanyd` binds that artifact to an immutable database model release and performs inference in Go. The offline trainer lives under `tools/recommendation-trainer/` and remains excluded from production releases, systemd units, credentials, HTTP API, and database roles.
 
 ## Data boundary
 
@@ -56,6 +56,7 @@ Production receives one externally trained, immutable `ascendany.recommendation.
 | `apps/site/` | Product website. |
 | `packages/sdk/` | The only TypeScript SDK, generated from the final OpenAPI contract. |
 | `tools/pintia-exporter-extension/` | Pintia snapshot v2 Chrome extension. |
+| `tools/recommendation-trainer/` | Standalone offline Python trainer for `ascendany.recommendation.inference-model.v1` (excluded from production releases). |
 | `contracts/` | OpenAPI, Pintia snapshot v2, and external recommendation-model contracts and fixtures. |
 | `deploy/v2/` | systemd, privilege, configuration, and production acceptance contracts. |
 | `doc/重写v2架构与验收.md` | v2 ownership, data flow, cleanup scope, and acceptance gates. |

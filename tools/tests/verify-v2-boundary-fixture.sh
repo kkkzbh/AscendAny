@@ -95,6 +95,23 @@ expect_failure \
   'Python source exists in the inference-only application repository: apps/runtime.py' \
   bash "$python_source/tools/verify-v2-boundary.sh"
 
+offline_trainer_python="$fixture_parent/offline-trainer-python"
+make_fixture "$offline_trainer_python"
+mkdir -p "$offline_trainer_python/tools/recommendation-trainer/src"
+printf 'VALUE = 1\n' >"$offline_trainer_python/tools/recommendation-trainer/src/trainer.py"
+bash "$offline_trainer_python/tools/verify-v2-boundary.sh" >/dev/null
+printf 'PASS fixture offline-trainer-python\n'
+
+linked_offline_trainer_python="$fixture_parent/linked-offline-trainer-python"
+make_fixture "$linked_offline_trainer_python"
+mkdir -p "$linked_offline_trainer_python/tools/recommendation-trainer/src"
+printf 'VALUE = 2\n' >"$fixture_parent/external-trainer.py"
+ln -s "$fixture_parent/external-trainer.py" "$linked_offline_trainer_python/tools/recommendation-trainer/src/linked.py"
+expect_failure \
+  linked-offline-trainer-python \
+  'production source path has a symbolic-link component: tools/recommendation-trainer/src/linked.py' \
+  bash "$linked_offline_trainer_python/tools/verify-v2-boundary.sh"
+
 linked_ancestor="$fixture_parent/linked-ancestor"
 make_fixture "$linked_ancestor"
 mkdir "$linked_ancestor/apps/web"

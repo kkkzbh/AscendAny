@@ -51,6 +51,7 @@ coverage/
 
 # uv local lockfile
 uv.lock
+!tools/recommendation-trainer/uv.lock
 
 .opencode
 .playwright-cli/
@@ -61,5 +62,6 @@ tmp/
 output/
 # Local artifacts
 artifacts/
+!tools/recommendation-trainer/artifacts/
 var/
 *.snap

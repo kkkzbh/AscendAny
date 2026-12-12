@@ -24,7 +24,7 @@ AscendAny 把 Pintia 程序设计题目集的完整快照转换为可追溯的�
 | Pintia 数据采集 | TypeScript Manifest V3 浏览器插件 |
 | 推荐模型制品校验与在线推理 | Go `ascendany-model`、`ascendanyd` |
 
-生产 release build 接收一个外部训练完成的 immutable `ascendany.recommendation.inference-model.v1` 制品。Release builder 校验其精确 SHA-256、闭合 contract、feature schema、parameter digests 与 golden vectors。`ascendanyd` 将制品绑定为不可变数据库 model release，并在 Go 中执行在线推理。训练属于后续独立模块，不进入本仓库、生产 release、systemd unit、credential、HTTP API 或数据库 role。
+生产 release build 接收一个离线训练完成的 immutable `ascendany.recommendation.inference-model.v1` 制品。Release builder 校验其精确 SHA-256、闭合 contract、feature schema、parameter digests 与 golden vectors。`ascendanyd` 将制品绑定为不可变数据库 model release，并在 Go 中执行在线推理。离线训练工具存放在 `tools/recommendation-trainer/`，不进入生产 release、systemd unit、credential、HTTP API 或数据库 role。
 
 ## 数据边界
 
@@ -56,6 +56,7 @@ AscendAny 把 Pintia 程序设计题目集的完整快照转换为可追溯的�
 | `apps/site/` | 产品官网。 |
 | `packages/sdk/` | 由最终 OpenAPI contract 生成的唯一 TypeScript SDK。 |
 | `tools/pintia-exporter-extension/` | Pintia snapshot v2 Chrome 插件。 |
+| `tools/recommendation-trainer/` | `ascendany.recommendation.inference-model.v1` 的离线 Python 训练工具（不进入生产 release）。 |
 | `contracts/` | OpenAPI、Pintia snapshot v2 与外部推荐模型 contract/fixtures。 |
 | `deploy/v2/` | systemd、权限、配置和生产验收 contract。 |
 | `doc/重写v2架构与验收.md` | v2 ownership、数据流、清理范围和验收门槛。 |
